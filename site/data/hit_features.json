@@ -1,0 +1,1 @@
+[{"feature":"danceability","raw":0.066,"adjusted":0.015},{"feature":"energy","raw":0.012,"adjusted":0.005},{"feature":"valence","raw":0.037,"adjusted":-0.001},{"feature":"acousticness","raw":-0.088,"adjusted":-0.033},{"feature":"speechiness","raw":-0.03,"adjusted":-0.007},{"feature":"instrumentalness","raw":-0.2,"adjusted":-0.026}]
