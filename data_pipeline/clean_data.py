@@ -120,6 +120,18 @@ def length_story(t):
             "n_recent": int(len(recent))}
 
 
+def vocals(t):
+    """Amina A4 - vocals carry songs: median popularity by instrumentalness band (2015-2021)."""
+    d = t[t["year"].between(2015, 2021)].copy()
+    bins = [0, 0.001, 0.1, 0.5, 0.9, 1.0001]
+    labels = ["fully vocal", "mostly vocal", "mixed", "mostly instrumental", "instrumental"]
+    d["band"] = pd.cut(d["instrumentalness"], bins=bins, labels=labels, right=False)
+    out = (d.groupby("band", observed=False)["popularity"]
+             .agg(median="median", n="size").reset_index())
+    out["band"] = out["band"].astype(str)
+    return out.round(1).to_dict("records")
+
+
 def friday_share(t):
     """Amina A1 - Friday became release day (draft for V2)."""
     d = t[(t["date_precision"] == "day") & t["year"].between(2005, 2021)].copy()
@@ -215,6 +227,7 @@ def main():
         "loudness.json": loudness_by_decade(tracks),
         "length.json": length_story(tracks),
         "friday.json": friday_share(tracks),
+        "vocals.json": vocals(tracks),
         "hook.json": {"stats": hook_stats(tracks, artists), "sample": hook_sample(tracks)},
         "genres.json": genre_landscape(g2022, tracks, artists),
         "hit_features.json": hit_features(g2022),

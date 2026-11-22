@@ -77,3 +77,13 @@ code { background: #22262f; padding: .05rem .35rem; border-radius: 4px; font-siz
   background: #f4f2ee; color: #111; padding: .45rem .65rem; border-radius: 6px;
   font-size: .8rem; line-height: 1.35; max-width: 240px; box-shadow: 0 4px 16px rgba(0,0,0,.4);
 }
+
+/* added for V2 charts */
+.axis-title { fill: var(--muted); font-size: 11px; }
+.blabel { fill: var(--ink); font-size: 11px; pointer-events: none; }
+.focus-label { fill: var(--ink); font-size: 13px; font-weight: 700; pointer-events: none; }
+.dlabel { fill: var(--ink); font-size: 12px; }
+.select {
+  background: var(--panel); color: var(--ink); border: 1px solid #3b404b;
+  border-radius: 6px; padding: .3rem .5rem; font: inherit;
+}

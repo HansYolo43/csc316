@@ -13,6 +13,7 @@
   <a href="#hook">Hook</a>
   <a href="#genres">Genres</a>
   <a href="#sound">Sound</a>
+  <a href="#vocals">Vocals</a>
   <a href="#loudness">Loudness</a>
   <a href="#length">Length</a>
   <a href="#explicit">Explicit</a>
@@ -39,32 +40,48 @@
 <!-- ================= RISING INSIGHTS ================= -->
 <section id="genres" class="section">
   <p class="step">① The genre landscape</p>
-  <h2>Some genres are crowded and ignored. A few are niche but loved.</h2>
-  <div class="placeholder">
-    <strong>Visualization placeholder: Crowded vs Loved (Sketch 1, Duain)</strong>
-    Bubble scatter: x = tracks released per genre (log), y = median popularity,
-    size = share of hits. Dashed quadrant lines. Data ready: <code>data/genres.json</code>.
+  <h2>Pop, dance and hip-hop are crowded and loved. A few niche genres punch above their size.</h2>
+  <p class="body">
+    Each circle is a genre. The further right, the more tracks compete in it; the higher, the more popular
+    its typical track. Bigger circles have a larger share of hits. Green genres are above the median popularity.
+    Pick your genre to see where it sits.
+  </p>
+  <div class="controls">
+    <label for="genre-select">Find your genre:</label>
+    <select id="genre-select" class="select"></select>
   </div>
-  <p class="body">Text placeholder: which quadrant your genre sits in, and what that means for standing out.</p>
+  <div id="genres-viz" class="viz"></div>
+  <p class="caption">Popularity: Spotify Tracks Dataset 2022 (tracks with popularity 0 removed). Crowdedness: 2015–2021 tracks in the
+    600k dataset whose artist carries that genre tag. Genres with fewer than 20 matching tracks are not shown.</p>
 </section>
 
 <section id="sound" class="section">
   <p class="step">② What hits sound like</p>
   <h2>Hits lean more danceable and less acoustic, but genre explains most of the gap.</h2>
-  <div class="placeholder">
-    <strong>Visualization placeholder: Audio features of hits (Sketch 2, Duain)</strong>
-    Diverging paired bars: plain = raw difference (Very High − Low popularity),
-    hatched = genre-adjusted. Data ready: <code>data/hit_features.json</code>.
+  <p class="body">
+    Comparing hits with low-popularity tracks, the biggest raw difference is instrumentalness: hits have far less of it.
+    Switch to <em>genre-adjusted</em> to compare each track only against its own genre, and watch most gaps shrink.
+    Choose your genre first, then match its sound. One rule survives the adjustment: hits are less instrumental.
+  </p>
+  <div class="controls">
+    <span>Show:</span>
+    <button class="toggle active" data-mode="raw">Raw difference</button>
+    <button class="toggle" data-mode="adjusted">Genre-adjusted</button>
   </div>
-  <p class="body">Text placeholder: instrumentalness shows the biggest raw gap, which leads into ③ vocals.</p>
+  <div id="features-viz" class="viz"></div>
+  <p class="caption">Spotify Tracks Dataset 2022. Hits: popularity ≥ 70. Low: popularity 1–29. Audio features range from 0 to 1.</p>
 </section>
 
-<section id="vocals" class="section slim">
+<section id="vocals" class="section">
   <p class="step">③ Vocals carry songs</p>
-  <div class="placeholder small">
-    <strong>Visualization placeholder: vocal vs instrumental tracks (Amina, A4)</strong>
-    Median popularity by instrumentalness band.
-  </div>
+  <h2>Tracks with vocals have a median popularity of 49. Instrumental tracks: 6.</h2>
+  <p class="body">
+    Spotify scores how likely a track is to have no vocals. Among recent releases, popularity falls off a cliff
+    as tracks become more instrumental. If you produce beats, featuring a vocalist is one of the biggest levers you have.
+  </p>
+  <div id="vocals-viz" class="viz"></div>
+  <p class="caption">Spotify 600k tracks dataset, tracks released 2015–2021. Fully vocal = instrumentalness below 0.001;
+    instrumental = 0.9 or higher.</p>
 </section>
 
 <!-- Context strip: Loudness War (IMPLEMENTED, novel view) -->
@@ -110,22 +127,34 @@
 
 <section id="explicit" class="section">
   <p class="step">⑤ Explicit or clean?</p>
-  <h2>It depends on your genre.</h2>
-  <div class="placeholder">
-    <strong>Visualization placeholder: Explicit vs Clean (Sketch 5, Duain, novel view)</strong>
-    Dumbbell plot per genre: hollow = clean, filled = explicit median popularity.
-    Data ready: <code>data/explicit.json</code> (55 genres with ≥ 40 tracks of each kind).
+  <h2>Explicit tracks win in 37 of 55 genres, but not in every genre.</h2>
+  <p class="body">
+    Each row is a genre. The hollow dot is the median popularity of its clean tracks; the filled dot, its explicit tracks.
+    Green lines mean explicit is ahead, amber lines mean clean is ahead. Rock styles and indie reward explicit tracks;
+    reggae, acoustic and French music strongly favour clean ones. Follow your genre's norm.
+  </p>
+  <div class="controls">
+    <button class="toggle active" data-mode="top">Biggest gaps</button>
+    <button class="toggle" data-mode="all">All 55 genres</button>
+    <label for="explicit-select" style="margin-left:1rem">Highlight:</label>
+    <select id="explicit-select" class="select"></select>
   </div>
+  <div id="explicit-viz" class="viz"></div>
+  <p class="caption">Spotify Tracks Dataset 2022. Genres with at least 40 explicit and 40 clean tracks. Median popularity is used
+    because the dataset has no stream counts.</p>
 </section>
 
 <section id="friday" class="section">
   <p class="step">⑥ Friday is release day</p>
   <h2>Since 2016, about half of all tracks drop on a Friday.</h2>
-  <div class="placeholder">
-    <strong>Visualization placeholder: Friday share by year (Amina, A1) + by genre (M1)</strong>
-    Line of Friday share 2005–2021 against the 14% you'd expect by chance.
-    Data ready: <code>data/friday.json</code>.
-  </div>
+  <p class="body">
+    Before 2015, Friday got only about one release in five. Then the industry agreed on a global release day, and
+    playlists like New Music Friday refresh on it. Releasing on a Friday puts your track in front of editors and
+    listeners when they are looking for new music.
+  </p>
+  <div id="friday-viz" class="viz"></div>
+  <p class="caption">Spotify 600k tracks dataset, tracks with a full release date. January 1 dates are excluded because they are
+    often placeholders.</p>
 </section>
 
 <!-- ================= MAIN MESSAGE ================= -->
@@ -168,6 +197,11 @@
 <script src="js/hook.js"></script>
 <script src="js/loudness.js"></script>
 <script src="js/length.js"></script>
+<script src="js/genres.js"></script>
+<script src="js/features.js"></script>
+<script src="js/vocals.js"></script>
+<script src="js/explicit.js"></script>
+<script src="js/friday.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

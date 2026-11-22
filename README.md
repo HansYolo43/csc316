@@ -1,4 +1,4 @@
-# Drop It Right — CSC316 Prototype V1
+# Drop It Right — CSC316 Prototype V2
 
 Team: Duain Chhabra, Amina Enkhbayar
 
@@ -18,8 +18,13 @@ site/
   css/style.css
   js/main.js          loads data, starts the charts
   js/hook.js          hook: wall of 1,500 real tracks
-  js/loudness.js      Visualization 1: The Loudness War waveform (novel view)
-  js/length.js        Visualization 2: Songs are shrinking (line + bars)
+  js/loudness.js      The Loudness War waveform (novel view)
+  js/length.js        Songs are shrinking (line + bars)
+  js/genres.js        Crowded vs Loved bubble chart
+  js/features.js      What hits sound like (raw / genre-adjusted)
+  js/vocals.js        Vocals carry songs
+  js/explicit.js      Explicit vs Clean dumbbell
+  js/friday.js        Friday is release day
   js/util.js          tooltip and formatting helpers
   data/*.json         pre-aggregated outputs of the pipeline
   lib/d3.v7.min.js
