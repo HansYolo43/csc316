@@ -9,8 +9,11 @@
 
   let { data } = $props();
 
-  const W = 960, H = 340, m = { top: 30, right: 30, bottom: 34, left: 50 };
-  const w = W - m.left - m.right, h = H - m.top - m.bottom;
+  let cw = $state(0);
+  let W = $derived(Math.max(340, cw || 960));
+  const H = 340, m = { top: 30, right: 30, bottom: 34, left: 50 };
+  let w = $derived(W - m.left - m.right);
+  const h = H - m.top - m.bottom;
   const y = scaleLinear().domain([0, 0.65]).range([h, 0]);
   let x = $derived(scaleLinear().domain(extent(data, d => d.year)).range([0, w]));
 
@@ -19,15 +22,17 @@
   let last = $derived(data[data.length - 1]);
 </script>
 
-<svg viewBox="0 0 {W} {H}">
+<div bind:clientWidth={cw}>
+<svg viewBox="0 0 {W} {H}" role="img" aria-label="Share of tracks released on a Friday, 2005 to 2021: about one in five before 2015, about half since 2016">
   <g transform="translate({m.left},{m.top})">
     <g class="grid" use:axis={{ axis: axisLeft(y).ticks(6).tickSize(-w).tickFormat(() => "") }} />
     <g class="axis" transform="translate(0,{h})" use:axis={{ axis: axisBottom(x).ticks(9).tickFormat(format("d")) }} />
     <g class="axis" use:axis={{ axis: axisLeft(y).ticks(6).tickFormat(format(".0%")) }} />
 
+    <text class="axis-title" x={-40} y={-14}>share of tracks released on a Friday</text>
     <!-- chance line -->
     <line class="annot-line" x1={0} x2={w} y1={y(1 / 7)} y2={y(1 / 7)} />
-    <text class="annot" x={w} y={y(1 / 7) - 6} text-anchor="end">14%: what you'd expect if every day were equal</text>
+    <text class="annot" x={w} y={y(1 / 7) - 6} text-anchor="end">{W < 600 ? "14% = chance" : "14%: what you'd expect if every day were equal"}</text>
 
     <!-- July 2015: the music industry moved to a global Friday release day -->
     <line x1={x(2015)} x2={x(2015)} y1={0} y2={h} stroke="#5b616e" stroke-dasharray="2 4" />
@@ -47,3 +52,4 @@
     <text class="value-label" x={x(last.year)} y={y(last.share) - 12}>{fmtPct0(last.share)}</text>
   </g>
 </svg>
+</div>

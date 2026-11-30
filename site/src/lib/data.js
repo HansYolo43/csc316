@@ -9,5 +9,8 @@ import hitFeatures from "../../data/hit_features.json";
 import vocals from "../../data/vocals.json";
 import explicit from "../../data/explicit.json";
 import friday from "../../data/friday.json";
+import fridayExtras from "../../data/friday_extras.json";
+import hitProfile from "../../data/hit_profile.json";
+import cleaningLog from "../../data/cleaning_log.json";
 
-export { hook, loudness, length, genres, hitFeatures, vocals, explicit, friday };
+export { hook, loudness, length, genres, hitFeatures, vocals, explicit, friday, fridayExtras, hitProfile, cleaningLog };

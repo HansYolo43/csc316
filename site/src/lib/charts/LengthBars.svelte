@@ -5,18 +5,24 @@
   import { growY } from "../transitions.js";
   import { tooltip } from "../tooltip.svelte.js";
   import { fmtInt } from "../format.js";
+  import Legend from "../Legend.svelte";
 
   let { data } = $props();
 
-  const W = 480, H = 320, m = { top: 24, right: 10, bottom: 44, left: 40 };
-  const w = W - m.left - m.right, h = H - m.top - m.bottom;
+  let cw = $state(0);
+  let W = $derived(Math.max(340, cw || 480));
+  const H = 320, m = { top: 24, right: 10, bottom: 44, left: 40 };
+  let w = $derived(W - m.left - m.right);
+  const h = H - m.top - m.bottom;
   const y = scaleLinear().domain([0, 60]).range([h, 0]);
   const sweet = new Set(["2.5–3", "3–3.5"]);
   let x = $derived(scaleBand().domain(data.map(d => d.bin)).range([0, w]).padding(0.22));
   let x0 = $derived(x("2.5–3") - (x.step() * x.paddingInner()) / 2); // left edge of the sweet-spot band
 </script>
 
-<svg viewBox="0 0 {W} {H}">
+<Legend items={[{ kind: "bar", color: "var(--accent)", label: "sweet spot, 2.5–3.5 min" }, { kind: "bar", color: "var(--context)", label: "other lengths" }]} />
+<div bind:clientWidth={cw}>
+<svg viewBox="0 0 {W} {H}" role="img" aria-label="Median popularity by song length; 2.5 to 3.5 minutes is highest">
   <g transform="translate({m.left},{m.top})">
     <g class="grid" use:axis={{ axis: axisLeft(y).ticks(6).tickSize(-w).tickFormat(() => "") }} />
     <g class="axis" transform="translate(0,{h})" use:axis={{ axis: axisBottom(x) }} />
@@ -29,7 +35,7 @@
     {#each data as d, i (d.bin)}
       <rect
         x={x(d.bin)} width={x.bandwidth()} y={y(d.median)} height={h - y(d.median)}
-        fill={sweet.has(d.bin) ? "var(--accent)" : "#5b616e"}
+        fill={sweet.has(d.bin) ? "var(--accent)" : "var(--context)"}
         in:growY|global={{ delay: i * 60, duration: 800 }}
         use:tooltip={{ title: `${d.bin} min`, lines: [`Median popularity ${d.median}`, `${fmtInt(d.n)} tracks`] }}
       />
@@ -37,3 +43,4 @@
     {/each}
   </g>
 </svg>
+</div>

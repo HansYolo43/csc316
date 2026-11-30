@@ -8,8 +8,11 @@
 
   let { data } = $props();
 
-  const W = 480, H = 320, m = { top: 24, right: 18, bottom: 30, left: 46 };
-  const w = W - m.left - m.right, h = H - m.top - m.bottom;
+  let cw = $state(0);
+  let W = $derived(Math.max(340, cw || 480));
+  const H = 320, m = { top: 24, right: 18, bottom: 30, left: 46 };
+  let w = $derived(W - m.left - m.right);
+  const h = H - m.top - m.bottom;
   const y = scaleLinear().domain([2.5, 4.25]).range([h, 0]);
   let x = $derived(scaleLinear().domain(extent(data, d => d.year)).range([0, w]));
   let path = $derived(line().x(d => x(d.year)).y(d => y(d.median)).curve(curveMonotoneX)(data));
@@ -34,7 +37,8 @@
   function onleave() { hover = null; hideTip(); }
 </script>
 
-<svg viewBox="0 0 {W} {H}">
+<div bind:clientWidth={cw}>
+<svg viewBox="0 0 {W} {H}" role="img" aria-label="Median song length by year: peaked around 2000, falling since">
   <g transform="translate({m.left},{m.top})">
     <g class="grid" use:axis={{ axis: axisLeft(y).ticks(5).tickSize(-w).tickFormat(() => "") }} />
     <g class="axis" transform="translate(0,{h})" use:axis={{ axis: axisBottom(x).ticks(6).tickFormat(format("d")) }} />
@@ -55,3 +59,4 @@
     <rect width={w} height={h} fill="transparent" onmousemove={onmove} onmouseleave={onleave} />
   </g>
 </svg>
+</div>

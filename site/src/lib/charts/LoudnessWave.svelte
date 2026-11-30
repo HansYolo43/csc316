@@ -8,19 +8,23 @@
   import { growY } from "../transitions.js";
   import { tooltip } from "../tooltip.svelte.js";
   import { fmtInt } from "../format.js";
+  import HowToRead from "../HowToRead.svelte";
 
   let { data } = $props();
   let mode = $state("decades");
 
-  const W = 960, H = 380, m = { top: 46, right: 20, bottom: 34, left: 52 };
-  const w = W - m.left - m.right, h = H - m.top - m.bottom;
+  let cw = $state(0);
+  let W = $derived(Math.max(360, cw || 960));
+  const H = 380, m = { top: 46, right: 20, bottom: 34, left: 52 };
+  let w = $derived(W - m.left - m.right);
+  const h = H - m.top - m.bottom;
   const mid = h / 2;
 
   // dB is a relative scale with no natural zero; -16 dB is used as the "silence" reference
   // so the centre line = -16 dB and the edges = -4 dB (close to 0 dBFS, the digital ceiling).
   const floor = -16, ceil = -4;
   const amp = scaleLinear().domain([floor, ceil]).range([0, h / 2]).clamp(true);
-  const color = scaleSequential().domain([-13.5, -6.5]).interpolator(interpolateRgb("#4b5263", "#f5b942")).clamp(true);
+  const color = scaleSequential().domain([-13.5, -6.5]).interpolator(interpolateRgb("#5b616e", "#f5b942")).clamp(true);
   const yTop = scaleLinear().domain([floor, ceil]).range([mid, 0]); // dB axis on the top half
 
   let isDec = $derived(mode === "decades");
@@ -43,7 +47,13 @@
   <Toggle bind:value={mode} options={[{ value: "decades", label: "Decades" }, { value: "years", label: "Every year" }]} />
 </div>
 
-<svg viewBox="0 0 {W} {H}">
+<div class="legend" aria-hidden="true">
+  <span>Colour repeats the height:</span>
+  <span class="ramp"></span>
+  <span>quieter → louder</span>
+</div>
+<div bind:clientWidth={cw}>
+<svg viewBox="0 0 {W} {H}" role="img" aria-label="Median loudness by period drawn as an audio waveform: louder until the 2000s, flat since">
   <g transform="translate({m.left},{m.top})">
     <g class="axis" use:axis={{ axis: axisLeft(yTop).ticks(4).tickFormat(d => `${d} dB`) }} />
     <g class="grid" use:axis={{ axis: axisLeft(yTop).ticks(4).tickSize(-w).tickFormat(() => "") }} />
@@ -78,7 +88,7 @@
 
     <!-- dB labels (decades only) -->
     {#each isDec ? rows : [] as d (d.decade)}
-      <text class="value-label" x={x(d.decade) + x.bandwidth() / 2} y={mid - amp(d.q75) - 7}>{d.median.toFixed(1)} dB</text>
+      <text class="value-label" x={x(d.decade) + x.bandwidth() / 2} y={mid - amp(d.q75) - 7}>{x.bandwidth() > 44 ? `${d.median.toFixed(1)} dB` : d.median.toFixed(1)}</text>
     {/each}
 
     <!-- annotation: plateau -->
@@ -91,3 +101,16 @@
     </text>
   </g>
 </svg>
+</div>
+<p class="hint">Hover or tap a bar for its exact loudness.</p>
+<HowToRead>
+  <ul>
+    <li>Each bar is drawn like the waveform in your DAW: it is mirrored around the centre line, and a <strong>fatter</strong> wave means a <strong>louder</strong> median master.</li>
+    <li>Decibels are negative here; closer to 0 dB is louder. The centre line is −16 dB and the top edge −4 dB, near the digital ceiling.</li>
+    <li>In the decades view, the faint outer band shows the loudest quarter of tracks from that decade.</li>
+  </ul>
+</HowToRead>
+
+<style>
+  .ramp { display: inline-block; width: 90px; height: 10px; border-radius: 3px; background: linear-gradient(90deg, #5b616e, #f5b942); }
+</style>
