@@ -1,1 +1,1 @@
-{"tracks_raw_rows":586672,"tracks_after_dedup_id":586672,"tracks_after_validity_filters":584860,"tracks_after_removing_spoken_word":562556,"g2022_raw_rows":114000,"g2022_track_genre_rows":113549,"g2022_unique_tracks":89740,"g2022_rows_popularity_zero":15820}
+{"tracks_raw_rows":586672,"tracks_after_dedup_id":586672,"tracks_after_validity_filters":584860,"tracks_after_removing_spoken_word":562556,"g2022_raw_rows":114000,"g2022_track_genre_rows":113549,"g2022_unique_tracks":89740,"g2022_after_collapsing_duplicate_uploads":100044,"g2022_rows_popularity_zero":7635}

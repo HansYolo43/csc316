@@ -8,7 +8,8 @@ plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "axes.spines.
 GREY, GREEN, ORANGE = "#8a8f99", "#14a44d", "#d9901a"
 
 # D1 Crowded vs Loved
-g = [r for r in json.load(open(f"{D}/genres.json")) if r["crowd_tracks_600k"] >= 20]
+g = [r for r in json.load(open(f"{D}/genres.json"))
+     if r.get("reliable", True) and r["crowd_tracks_600k"] is not None and r["crowd_tracks_600k"] >= 20]
 x = np.array([r["crowd_tracks_600k"] for r in g]); y = np.array([r["median_pop"] for r in g])
 s = np.array([r["share_hits"] for r in g])
 fig, ax = plt.subplots(figsize=(7.5, 4.6))
@@ -27,7 +28,8 @@ fig.text(.01, .005, "Circle size = share of tracks with popularity ≥ 70. Dashe
 fig.tight_layout(); fig.savefig(f"{OUT}/draft_D1_crowded_vs_loved.png", dpi=170); plt.close()
 
 # D2 Audio features of hits
-h = sorted(json.load(open(f"{D}/hit_features.json")), key=lambda r: r["raw"])
+hf = json.load(open(f"{D}/hit_features.json"))
+h = sorted(hf["features"] if isinstance(hf, dict) else hf, key=lambda r: r["raw"])
 fig, ax = plt.subplots(figsize=(7.5, 3.6)); yy = np.arange(len(h))
 ax.barh(yy + .19, [r["raw"] for r in h], height=.36, color=GREY, label="raw difference")
 ax.barh(yy - .19, [r["adjusted"] for r in h], height=.36, color="white", edgecolor=GREY, hatch="////", label="genre-adjusted")
