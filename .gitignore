@@ -1,0 +1,5 @@
+node_modules/
+site/dist/
+data_pipeline/raw/
+__pycache__/
+.DS_Store
