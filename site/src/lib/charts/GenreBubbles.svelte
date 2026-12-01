@@ -4,6 +4,7 @@
   // colour = share of hits (popularity >= 70), dark grey → bright green. Every dot is the same size so
   // overlapping genres stay readable (critique: big bubbles hid each other). Linked: the selected genre is page-wide.
   import { scaleLog, scaleLinear, scaleSequential, interpolateLab, max, median, axisBottom, axisLeft } from "d3";
+  import HowToRead from "../HowToRead.svelte";
   import { axis } from "../axis.js";
   import { pop } from "../transitions.js";
   import { tooltip } from "../tooltip.svelte.js";
@@ -106,6 +107,13 @@
     </g>
   </svg>
 </div>
+<HowToRead>
+  <ul>
+    <li>Each dot is one genre. <strong>Right</strong> = more tracks competing in it, <strong>up</strong> = its typical track is more popular.</li>
+    <li>The x-axis is a log scale: each labelled step is ten times as many tracks, so pop (about 32,000 tracks) and grunge (about 45) fit on one chart.</li>
+    <li>The dashed lines are the medians, splitting genres into four corners. A <strong>brighter</strong> dot means a larger share of the genre's tracks are hits; dark dots have few.</li>
+  </ul>
+</HowToRead>
 
 <style>
   .bubble { transition: opacity 0.3s, r 0.2s; cursor: pointer; }

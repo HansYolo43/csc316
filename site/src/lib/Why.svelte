@@ -41,4 +41,7 @@
   .why-pop:popover-open { display: block; }
   .why-title { display: block; font-weight: 700; margin-bottom: 0.25rem; }
   .why-pop :global(strong) { color: #111; }
+  /* dark text on the light box: links in the page's green would be unreadable here */
+  .why-pop :global(.src) { display: block; margin-top: 0.45rem; font-size: 0.75rem; color: #444; }
+  .why-pop :global(a) { color: #0b6b34; text-decoration: underline; }
 </style>

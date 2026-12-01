@@ -9,6 +9,7 @@
   import { cubicInOut } from "svelte/easing";
   import Toggle from "../Toggle.svelte";
   import Legend from "../Legend.svelte";
+  import HowToRead from "../HowToRead.svelte";
   import { axis } from "../axis.js";
   import { tooltip } from "../tooltip.svelte.js";
   import { fmtSigned3, fmtInt } from "../format.js";
@@ -72,6 +73,12 @@
     </g>
   </svg>
 </div>
+<HowToRead>
+  <ul>
+    <li>Spotify scores every track from 0 to 1 on each feature. A bar shows how much higher (bar to the right of zero, green) or lower (to the left, blue) the average hit scores than the average low-popularity track.</li>
+    <li><strong>Within the same genre</strong> first subtracts each genre's own average, so a hip-hop hit is only compared with hip-hop. If a bar nearly vanishes, the raw gap was mostly about <em>which genres</em> are popular, not about the songs.</li>
+  </ul>
+</HowToRead>
 
 <style>
   .fbar { transition: fill 0.7s; }

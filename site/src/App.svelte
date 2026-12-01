@@ -131,7 +131,17 @@
   <h2>The "sound of a hit" is mostly the sound of popular genres.</h2>
   <p class="body">Now switch to <strong>Within the same genre</strong> and watch the gaps vanish. What's left points to one thing: a voice.</p>
   <div class="viz"><HitFeatures data={data.hitFeatures} /></div>
-  <p class="caption">Spotify Tracks Dataset 2022, excluding "latin". Hits: popularity ≥ 70. Low:
+  <p class="caption">Spotify Tracks Dataset 2022, excluding "latin". Scores are
+    <Why term="Spotify's audio features" label="Where do these scores come from?">We don't make them. Spotify's own audio
+      analysis computes them from each track's audio, and they ship with the dataset. Each runs from 0 to 1:
+      <strong>danceability</strong> (steady tempo and beat), <strong>energy</strong> (intensity: loud, fast, dense),
+      <strong>valence</strong> (how happy it sounds), <strong>acousticness</strong> (confidence it's acoustic),
+      <strong>speechiness</strong> (how much spoken word) and <strong>instrumentalness</strong> (confidence there are no
+      vocals; "ooh"/"aah" counts as instrumental, rap counts as vocal). Spotify doesn't publish how they're calculated, so
+      treat them as Spotify's estimate. Each bar is simply the average score of hits minus the average of low-popularity
+      tracks.
+      <span class="src">Source: <a href="https://developer.spotify.com/documentation/web-api/reference/get-audio-features" target="_blank" rel="noopener">Spotify's audio-feature definitions</a>
+        · data: <a href="https://www.kaggle.com/datasets/maharshipandya/-spotify-tracks-dataset" target="_blank" rel="noopener">Spotify Tracks Dataset (Kaggle)</a></span></Why>. Hits: popularity ≥ 70. Low:
     <Why term="popularity 1–29" label="Why compare with popularity 1–29?">Popularity 0 means never played (or a duplicate upload), so it is
       left out. Comparing the top band (70+) with the bottom band (1–29) shows what separates them without the large
       middle diluting the difference.</Why>.</p>
@@ -280,7 +290,9 @@
 
 <footer class="section footer">
   <p>By Duain Chhabra &amp; Amina Enkhbayar · CSC316, University of Toronto, Fall 2026.</p>
-  <p>Data: Spotify Dataset 1921–2020, 600k+ Tracks (Kaggle, yamaerenay) · Spotify Tracks Dataset 2022 (Kaggle).
+  <p>Data: <a href="https://www.kaggle.com/datasets/yamaerenay/spotify-dataset-19212020-600k-tracks" target="_blank" rel="noopener">Spotify Dataset 1921–2020, 600k+ Tracks</a> (Kaggle, yamaerenay) ·
+     <a href="https://www.kaggle.com/datasets/maharshipandya/-spotify-tracks-dataset" target="_blank" rel="noopener">Spotify Tracks Dataset 2022</a> (Kaggle) ·
+     <a href="https://developer.spotify.com/documentation/web-api/reference/get-audio-features" target="_blank" rel="noopener">Spotify audio-feature definitions</a>.
      Built with Svelte and D3 v7.</p>
 </footer>
 

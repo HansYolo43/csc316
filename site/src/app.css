@@ -150,3 +150,4 @@ details.robust, details.maker { margin-top: 3rem; }
 details.robust > summary, details.maker > summary { font-size: 1rem; color: var(--accent-2); }
 .lede.after { margin-top: 2rem; }
 .hero .subtitle { font-size: 1.35rem; color: var(--muted); margin: -.4rem 0 1.4rem; }
+.footer a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--muted); }

@@ -4,6 +4,7 @@
   // Inner bar = median loudness; faint outer envelope = 75th percentile (the loudest quarter of tracks).
   import { scaleLinear, scaleBand, scaleSequential, interpolateRgb, axisLeft, axisBottom, max } from "d3";
   import Toggle from "../Toggle.svelte";
+  import HowToRead from "../HowToRead.svelte";
   import { axis } from "../axis.js";
   import { growY } from "../transitions.js";
   import { tooltip } from "../tooltip.svelte.js";
@@ -101,6 +102,13 @@
   </g>
 </svg>
 </div>
+<HowToRead>
+  <ul>
+    <li>Each bar is drawn like the waveform in your DAW: it is mirrored around the centre line, and a <strong>fatter</strong> wave means a <strong>louder</strong> median master.</li>
+    <li>Decibels are negative here; closer to 0 dB is louder. The centre line is −16 dB and the top edge −4 dB, near the digital ceiling.</li>
+    <li>In the decades view, the faint outer band shows the loudest quarter of tracks from that decade.</li>
+  </ul>
+</HowToRead>
 
 <style>
   .ramp { display: inline-block; width: 90px; height: 10px; border-radius: 3px; background: linear-gradient(90deg, #5b616e, #f5b942); }
