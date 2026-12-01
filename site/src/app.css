@@ -134,3 +134,19 @@ code { background: #22262f; padding: .05rem .35rem; border-radius: 4px; font-siz
 }
 .robust-title { margin: 3.5rem 0 .3rem; font-size: 1.15rem; color: var(--ink); }
 .dotted { text-decoration: underline dotted var(--accent-2); text-decoration-thickness: 1.5px; text-underline-offset: .22em; }
+
+/* ---------- V3: show-don't-tell ---------- */
+.next { margin: 2.2rem 0 0; font-size: 1.1rem; font-weight: 600; color: var(--ink); }
+.next::before { content: "→ "; color: var(--accent); }
+.big-compare { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .6rem 2.2rem; margin: 1.2rem 0 1.6rem; }
+.big-compare > div { display: flex; flex-direction: column; }
+.big-compare .big { font-size: 4.5rem; font-weight: 800; line-height: 1; }
+.big-compare .big.win { color: var(--accent); }
+.big-compare .big.lose { color: var(--context); }
+.big-compare .what { font-size: .95rem; color: #cfcdc8; margin-top: .3rem; }
+.big-compare .vs { font-size: 1.2rem; color: var(--muted); padding-bottom: 1.6rem; }
+.big-compare .unit { flex-basis: 100%; margin: 0; font-size: .8rem; color: var(--muted); }
+details.robust, details.maker { margin-top: 3rem; }
+details.robust > summary, details.maker > summary { font-size: 1rem; color: var(--accent-2); }
+.lede.after { margin-top: 2rem; }
+.hero .subtitle { font-size: 1.35rem; color: var(--muted); margin: -.4rem 0 1.4rem; }

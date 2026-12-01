@@ -1,7 +1,7 @@
 <script>
   // Aha moment: the "hit profile". Author-driven scrollytelling, one change per step:
   // the whole population → each trait on its own → all three stacked → the same check within
-  // genre. Framed as a yardstick ("know where you stand"), not a recipe: a finished song is finished. The graphic is derived entirely from `step` (and the page-wide genre).
+  // genre. Framed as "what mainstream looks like". The graphic is derived entirely from `step` (and the page-wide genre).
   import { fade } from "svelte/transition";
   import Scrolly from "../Scrolly.svelte";
   import DotGrid from "./DotGrid.svelte";
@@ -47,7 +47,7 @@
 <Scrolly bind:step>
   {#snippet graphic()}
     <p class="gtitle">{frame.title}</p>
-    <p class="gsub">Each grid is 100 typical tracks from the group. Lit (green) dots, filled from the bottom, are hits (popularity ≥ 70).</p>
+    <p class="gsub">Each grid = 100 tracks · green = hit</p>
     {#key frame.title + (genreRow?.genre ?? "")}
       <div class="grids" in:fade={{ duration: 250 }}>
         {#each frame.groups as g (g.id)}
@@ -64,46 +64,36 @@
         come from a few hundred dots and wobble. Here we use all {fmtInt(data.overall.n)} tracks from 2016–2021 with an exact
         release date, so these shares are more precise. Popularity medians (like "instrumental: 6") are a different measure:
         the typical score, not the share of hits.</Why>.</p>
-    <p>Now split them by the three traits from the story so far, one at a time.</p>
+    <p>Now split them by trait.</p>
   </div></div>
 
   <div class="scrolly-step" class:active={step === 1}><div>
-    <p><strong>Release day.</strong> {pct(P.friday.yes.hit_rate)} of Friday releases became hits, against
-      {pct(P.friday.no.hit_rate)} of releases on other days: hits were {times(P.friday.yes.hit_rate, P.friday.no.hit_rate)} as common.</p>
+    <p><strong>Friday:</strong> {pct(P.friday.yes.hit_rate)} hits, vs {pct(P.friday.no.hit_rate)} on other days.</p>
   </div></div>
 
   <div class="scrolly-step" class:active={step === 2}><div>
-    <p><strong>Length.</strong> Tracks between 2:30 and 3:29: {pct(P.length.yes.hit_rate)} hits.
-      Everything shorter or longer: {pct(P.length.no.hit_rate)}.</p>
+    <p><strong>2:30–3:29 long:</strong> {pct(P.length.yes.hit_rate)} hits, vs {pct(P.length.no.hit_rate)} for everything else.</p>
   </div></div>
 
   <div class="scrolly-step" class:active={step === 3}><div>
-    <p><strong>Vocals.</strong> The biggest single gap. Vocal-led tracks: {pct(P.vocal.yes.hit_rate)} hits.
-      Mostly instrumental tracks: {pct(P.vocal.no.hit_rate)}. Hits were {times(P.vocal.yes.hit_rate, P.vocal.no.hit_rate)} as common with vocals.</p>
+    <p><strong>Vocals:</strong> the biggest gap. {pct(P.vocal.yes.hit_rate)} hits, vs {pct(P.vocal.no.hit_rate)} for more instrumental tracks.</p>
   </div></div>
 
   <div class="scrolly-step" class:active={step === 4}><div>
-    <p><strong>Now stack them.</strong> Tracks with none of the three traits: {pct(C[0].hit_rate)} hits.
-      All three: <strong>{pct(C[3].hit_rate)}</strong>, {times(C[3].hit_rate, C[0].hit_rate)} as many.
-      Each extra trait comes with a higher share of hits.</p>
-    <p>{fmtInt(C[3].n)} tracks ({pct(C[3].n / data.overall.n)}) have all three, so this is a common profile, not a rare formula.
-      Still, only {pct((C[3].n * C[3].hit_rate) / (data.overall.n * data.overall.hit_rate))} of all hits have all three.</p>
+    <p><strong>Stack them.</strong> None of the three: {pct(C[0].hit_rate)} hits. All three: <strong>{pct(C[3].hit_rate)}</strong>.</p>
+    <p>Yet {pct(1 - (C[3].n * C[3].hit_rate) / (data.overall.n * data.overall.hit_rate))} of hits break at least one rule.</p>
   </div></div>
 
   <div class="scrolly-step" class:active={step === 5}><div>
-    <p><strong>Is it just genre?</strong> Pop songs are short and vocal and pop is popular, so the staircase could just
-      be pop. Holding genre fixed, tracks with all three traits still had more hits than those with the
-      fewest in <strong><Why term="{W.all3_beats_fewest} of {W.comparable_genres} genres" label="Why only {W.comparable_genres} genres?">A
+    <p><strong>Is it just pop?</strong> Within the same genre, the formula still wins in <strong><Why term="{W.all3_beats_fewest} of {W.comparable_genres} genres" label="Why only {W.comparable_genres} genres?">A
       staircase needs enough tracks in each of its four groups. We only check genres with at least {W.min_tracks} tracks, and
       where at least 20 tracks have all three traits.</Why></strong>.</p>
     {#if genreRow}
       <p>The grids now show <strong>{genreRow.genre}</strong> only ({fmtInt(genreRow.n)} tracks).</p>
     {:else}
-      <p class="muted">Pick a genre in any chart above to see its own staircase here.</p>
+      <p class="muted">Pick a genre above to see its own staircase.</p>
     {/if}
-    <p class="muted">These are patterns, not causes. Major labels also release on Fridays and have bigger budgets,
-      and this data can't separate the trait from who releases the song. Read it as a yardstick for what to expect,
-      not as instructions for rewriting a finished song.</p>
+    <p class="muted">Patterns, not causes: major labels also release on Fridays and have bigger budgets.</p>
   </div></div>
 </Scrolly>
 
