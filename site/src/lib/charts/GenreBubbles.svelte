@@ -1,26 +1,25 @@
 <script>
   // ① Crowded vs Loved: bubble scatter of genres.
   // x = how crowded (2015-2021 tracks in the 600k set, log), y = median popularity (2022 set),
-  // size = share of hits (popularity >= 70). Linked: the selected genre is page-wide.
-  import { scaleLog, scaleLinear, scaleSqrt, max, median, axisBottom, axisLeft } from "d3";
+  // colour = share of hits (popularity >= 70), dark grey → bright green. Every dot is the same size so
+  // overlapping genres stay readable (critique: big bubbles hid each other). Linked: the selected genre is page-wide.
+  import { scaleLog, scaleLinear, scaleSequential, interpolateLab, max, median, axisBottom, axisLeft } from "d3";
   import { axis } from "../axis.js";
   import { pop } from "../transitions.js";
   import { tooltip } from "../tooltip.svelte.js";
   import { sel, setGenre } from "../selection.svelte.js";
   import { fmtInt, fmtPct0 } from "../format.js";
-  import Legend from "../Legend.svelte";
   import GenrePicker from "../GenrePicker.svelte";
-  import HowToRead from "../HowToRead.svelte";
 
   /** @type {{ data: any[], minTracks?: number }} */
   let { data: raw, minTracks = 20, allGenres = [] } = $props();
 
   // Shown: genres whose crowdedness could be measured from artist tags (not mood labels like
   // "sad"), with enough tracks, and with a reliable popularity sample (not "latin").
-  // Big circles are drawn first so small ones stay on top.
+  // Brightest (most hits) drawn last so they sit on top.
   let data = $derived(raw
     .filter(d => d.reliable && d.crowd_tracks_600k !== null && d.crowd_tracks_600k >= minTracks)
-    .sort((a, b) => b.share_hits - a.share_hits));
+    .sort((a, b) => a.share_hits - b.share_hits));
 
   let cw = $state(0);
   let W = $derived(Math.max(400, cw || 960));
@@ -30,7 +29,11 @@
 
   let x = $derived(scaleLog().domain([15, max(data, d => d.crowd_tracks_600k) * 1.4]).range([0, w]));
   const y = scaleLinear().domain([0, 80]).range([h, 0]);
-  let r = $derived(scaleSqrt().domain([0, max(data, d => d.share_hits)]).range([0, 26]));
+  const R = 7;
+  const LOW = "#353a45", HIGH = "#1ed760";
+  let hitMax = $derived(max(data, d => d.share_hits));
+  // dark → bright: reads by lightness too, so it survives colour blindness and greyscale
+  let color = $derived(scaleSequential(interpolateLab(LOW, HIGH)).domain([0, hitMax]));
   let xMed = $derived(median(data, d => d.crowd_tracks_600k));
   let yMed = $derived(median(data, d => d.median_pop));
 
@@ -43,17 +46,15 @@
 
   const namedNarrow = new Set(["pop", "hip-hop", "dance", "grunge", "blues", "trance"]);
   let focused = $derived(data.find(d => d.track_genre === sel.genre) ?? null);
-  const loved = d => d.median_pop >= yMed;
 </script>
 
 <GenrePicker id="genre-select" options={data.map(d => d.track_genre)} others={allGenres} label="Find your genre:"
              missing="not on this map: its size can't be measured from artist tags (it appears in later charts)" />
-<Legend items={[
-  { kind: "size", color: "var(--accent)", r: 5, label: "above-median popularity" },
-  { kind: "size", color: "var(--context)", r: 5, label: "below median" },
-  { kind: "size", r: r(0.05), label: "5% hits" },
-  { kind: "size", r: r(0.25), label: "25% hits (circle area = share of hits)" }
-]} />
+<div class="ramp" aria-label="Colour shows share of hits, from 0% (dark) to {fmtPct0(hitMax)} (bright green)">
+  <span>fewer hits</span>
+  <span class="bar" style:background="linear-gradient(90deg, {LOW}, {HIGH})"></span>
+  <span>more hits</span>
+</div>
 
 <div bind:clientWidth={cw}>
   <svg viewBox="0 0 {W} {H}" role="img" aria-label="Bubble chart of genres: how crowded against median popularity">
@@ -77,11 +78,11 @@
           class="bubble"
           cx={x(d.crowd_tracks_600k)}
           cy={y(d.median_pop)}
-          r={Math.max(2, r(d.share_hits))}
-          fill={loved(d) ? "var(--accent)" : "var(--context)"}
-          stroke={loved(d) ? "var(--accent)" : "#8a8f99"}
-          style:fill-opacity={!focused ? 0.35 : d === focused ? 0.9 : 0.08}
-          style:stroke-opacity={!focused || d === focused ? 1 : 0.2}
+          r={d === focused ? R + 3 : R}
+          fill={color(d.share_hits)}
+          stroke={d === focused ? "var(--ink)" : "var(--bg)"}
+          stroke-width={d === focused ? 2 : 1.2}
+          style:opacity={!focused || d === focused ? 1 : 0.15}
           in:pop|global={{ delay: i * 6, duration: 800 }}
           onclick={() => setGenre(d === focused ? null : d.track_genre)}
           use:tooltip={{
@@ -94,26 +95,20 @@
       {/each}
 
       {#each data.filter(d => (W < 640 ? namedNarrow : named).has(d.track_genre)) as d (d.track_genre)}
-        <text class="blabel" x={x(d.crowd_tracks_600k) + r(d.share_hits) + 3} y={y(d.median_pop) + 4}
+        <text class="blabel" x={x(d.crowd_tracks_600k) + R + 4} y={y(d.median_pop) + 4}
               opacity={focused ? 0.15 : 1}>{d.track_genre}</text>
       {/each}
 
       {#if focused}
-        <text class="focus-label" x={x(focused.crowd_tracks_600k)} y={y(focused.median_pop) - r(focused.share_hits) - 8}
+        <text class="focus-label" x={x(focused.crowd_tracks_600k)} y={y(focused.median_pop) - R - 10}
               text-anchor={x(focused.crowd_tracks_600k) > w - 80 ? "end" : "middle"}>{focused.track_genre}: popularity {focused.median_pop}</text>
       {/if}
     </g>
   </svg>
 </div>
-<p class="hint">Hover or tap a circle for details. Click one (or use the menu) to follow that genre through every chart below.</p>
-<HowToRead>
-  <ul>
-    <li>Each circle is one genre. <strong>Right</strong> = more tracks competing in it, <strong>up</strong> = its typical track is more popular.</li>
-    <li>The x-axis is a log scale: each labelled step is ten times as many tracks, so pop (about 32,000 tracks) and grunge (about 45) fit on one chart.</li>
-    <li>The dashed lines are the medians, splitting genres into four corners. Bigger circles have a larger share of hits.</li>
-  </ul>
-</HowToRead>
 
 <style>
-  .bubble { transition: fill-opacity 0.3s, stroke-opacity 0.3s; cursor: pointer; }
+  .bubble { transition: opacity 0.3s, r 0.2s; cursor: pointer; }
+  .ramp { display: flex; align-items: center; gap: .5rem; font-size: .8rem; color: var(--muted); margin: .3rem 0 .5rem; }
+  .ramp .bar { width: 120px; height: 10px; border-radius: 5px; }
 </style>

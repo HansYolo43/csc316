@@ -8,7 +8,6 @@
   import { growY } from "../transitions.js";
   import { tooltip } from "../tooltip.svelte.js";
   import { fmtInt } from "../format.js";
-  import HowToRead from "../HowToRead.svelte";
 
   let { data } = $props();
   let mode = $state("decades");
@@ -102,14 +101,6 @@
   </g>
 </svg>
 </div>
-<p class="hint">Hover or tap a bar for its exact loudness.</p>
-<HowToRead>
-  <ul>
-    <li>Each bar is drawn like the waveform in your DAW: it is mirrored around the centre line, and a <strong>fatter</strong> wave means a <strong>louder</strong> median master.</li>
-    <li>Decibels are negative here; closer to 0 dB is louder. The centre line is −16 dB and the top edge −4 dB, near the digital ceiling.</li>
-    <li>In the decades view, the faint outer band shows the loudest quarter of tracks from that decade.</li>
-  </ul>
-</HowToRead>
 
 <style>
   .ramp { display: inline-block; width: 90px; height: 10px; border-radius: 3px; background: linear-gradient(90deg, #5b616e, #f5b942); }

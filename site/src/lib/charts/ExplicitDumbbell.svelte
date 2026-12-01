@@ -8,7 +8,6 @@
   import Toggle from "../Toggle.svelte";
   import Legend from "../Legend.svelte";
   import GenrePicker from "../GenrePicker.svelte";
-  import HowToRead from "../HowToRead.svelte";
   import { axis } from "../axis.js";
   import { tooltip } from "../tooltip.svelte.js";
   import { sel, setGenre } from "../selection.svelte.js";
@@ -92,14 +91,6 @@
     </g>
   </svg>
 </div>
-<p class="hint">Hover or tap a row for the track counts; click one to follow that genre.</p>
-<HowToRead>
-  <ul>
-    <li>Each row is one genre. The <strong>hollow</strong> dot is the median popularity of its clean tracks, the <strong>filled</strong> dot its explicit tracks.</li>
-    <li>The line between them is the gap: long line = big difference, short line = it barely matters. Rows above the dashed divider have explicit ahead (filled dot to the right, green line); rows below have clean ahead (hollow dot to the right, blue line).</li>
-    <li>Explicit is ahead in {nAhead} of {all.length} genres and tied in {nTie}. This is popularity, not streams: neither dataset has stream counts.</li>
-  </ul>
-</HowToRead>
 
 <style>
   .drow { transition: transform 0.6s, opacity 0.6s; cursor: pointer; }

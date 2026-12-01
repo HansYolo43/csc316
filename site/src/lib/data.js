@@ -12,5 +12,7 @@ import friday from "../../data/friday.json";
 import fridayExtras from "../../data/friday_extras.json";
 import hitProfile from "../../data/hit_profile.json";
 import cleaningLog from "../../data/cleaning_log.json";
+import niche from "../../data/niche.json";
+import songGraph from "../../data/song_graph.json";
 
-export { hook, loudness, length, genres, hitFeatures, vocals, explicit, friday, fridayExtras, hitProfile, cleaningLog };
+export { hook, loudness, length, genres, hitFeatures, vocals, explicit, friday, fridayExtras, hitProfile, cleaningLog, niche, songGraph };
